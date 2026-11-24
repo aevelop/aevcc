@@ -21,7 +21,7 @@ Machine that already has a Claude Code setup: follow [existing-setup.md](existin
 | ---- | ------- | --- | ------ |
 | 00 | Claude Code CLI, brew tools, npm globals, uv | [cli-config](cli-config/README.md) | `00-cli.sh` |
 | 10 | Global `~/.claude/CLAUDE.md` | [CLAUDE.md-config](CLAUDE.md-config/README.md) | `10-claude-md.sh` |
-| 20 | 19 marketplaces, 45 plugins (28 enabled, 17 installed-but-disabled) | [plugins-config](plugins-config/README.md) | `20-plugins.sh` |
+| 20 | 20 marketplaces, 46 plugins (29 enabled, 17 installed-but-disabled) | [plugins-config](plugins-config/README.md) | `20-plugins.sh` |
 | 30 | 61 `skills` CLI skills + 4 vendored + notebooklm | [skills-config](skills-config/README.md) | `30-skills.sh` |
 | 50 | `settings.json` (model, effort, permissions, hooks) | [settings-config](settings-config/README.md) | `50-settings.sh` |
 | 60 | 22 user-scope MCP servers | [mcp-config](mcp-config/README.md) | `60-mcp.sh` |

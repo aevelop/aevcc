@@ -47,6 +47,7 @@ jq '[.enabledPlugins[]] | {installed: length, enabled: map(select(.)) | length}'
 | aevcc-local | ~/.claude/local-marketplace (built by step 15) | cursor-team-kit 1.2.0, thermos 1.0.0 (see Notes) | -- |
 | cursor-plugins | cursor/plugins | pstack 0.15.36 (see Notes) | -- |
 | chrome-devtools-plugins | ChromeDevTools/chrome-devtools-mcp | chrome-devtools-mcp 1.13.0 (patched manifest, see Notes) | -- |
+| i-have-adhd | ayghri/i-have-adhd | i-have-adhd 0.4.1 (always-on via flag file, see Notes) | -- |
 | supabase-agent-skills | supabase/agent-skills | -- | postgres-best-practices |
 | impeccable | pbakaus/impeccable | impeccable 4.8.0 (see Notes) | -- |
 | designer-skills | Owl-Listener/designer-skills | -- | design-ops, design-research, design-systems, designer-toolkit, interaction-design, prototyping-testing, ui-design, ux-strategy |
@@ -120,6 +121,11 @@ jq '[.enabledPlugins[]] | {installed: length, enabled: map(select(.)) | length}'
   Cursor-only steps (Automations, cloud agents). `/pstack:setup-pstack` writes per-role model choices to
   `~/.claude/rules/pstack-models.md`; not run on the reference machine, so skills use their default models.
   The marketplace also offers `origin-apps` (not installed).
+- `i-have-adhd` ([repo](https://github.com/ayghri/i-have-adhd), MIT, installed 2026-11-24) shapes replies for an
+  ADHD reader: action first, numbered steps, one next action, no preamble or closers. The skill is slash-command
+  only (`/i-have-adhd`, `disable-model-invocation`), so on its own it does nothing. The reference machine runs it
+  always-on: the plugin's `SessionStart` hook injects the full ruleset when `~/.claude/.i-have-adhd-always` exists
+  (step 20 creates it). "stop adhd mode" turns it off for one session; delete the flag to go back to on-demand.
 - `impeccable` ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0) was installed disabled at
   1.3.0; enabled at 4.8.0 on 2026-10-29. 4.x is one skill with 24 verbs (`/impeccable polish`, `audit`, `critique`,
   `init`, `doctor`, `hooks off`, ...) and 4 agents. Workflow guide for 4.x:

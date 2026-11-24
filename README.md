@@ -58,7 +58,7 @@ Each step runs alone: `bash scripts/install/20-plugins.sh`. Full reference per s
 | `00-cli` | Claude Code CLI, brew tools, npm globals, uv |
 | `10-claude-md` | Global `~/.claude/CLAUDE.md` |
 | `15-cursor-plugins` | Two Cursor plugins as local plugins, plus two rules |
-| `20-plugins` | 19 marketplaces, 45 plugins |
+| `20-plugins` | 20 marketplaces, 46 plugins |
 | `30-skills` | 61 skills from the `skills` CLI, 4 from this repo, notebooklm |
 | `50-settings` | `settings.json`: model, permissions, hooks |
 | `60-mcp` | 22 MCP servers |
