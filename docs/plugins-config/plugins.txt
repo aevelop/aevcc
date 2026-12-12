@@ -43,4 +43,4 @@ thermos@aevcc-local 1.0.0+1ba91fc
 pstack@cursor-plugins 0.15.36
 chrome-devtools-mcp@chrome-devtools-plugins 1.13.0
 modern-web-guidance@claude-plugins-official 0.0.194
-i-have-adhd@i-have-adhd 0.4.1
+tldr-mode@tldr-mode b848bb6fa4b8

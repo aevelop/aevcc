@@ -27,7 +27,7 @@ while read -r plugin _ state; do
   [ "${KEEP_MINE:-0}" = 1 ] && [ "${state:-}" = disabled ] && continue
   has .plugins "$plugin" "$CL/plugins/installed_plugins.json" || miss "plugin $plugin" "20-plugins.sh"
 done < "$ROOT/docs/plugins-config/plugins.txt"
-[ -f "$CL/.i-have-adhd-always" ] || miss "i-have-adhd always-on flag" "20-plugins.sh"
+[ -f "$CL/.tldr-always" ] || miss "tldr-mode always-on flag" "20-plugins.sh"
 
 while read -r _ skill; do
   [ -z "${skill:-}" ] && continue

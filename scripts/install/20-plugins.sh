@@ -27,8 +27,12 @@ while read -r plugin version state; do
   if [ "${state:-}" = disabled ]; then run claude plugin disable "$plugin" --scope user || echo "FAILED disable $plugin"; fi
 done < "$ROOT/docs/plugins-config/plugins.txt"
 
-# i-have-adhd only injects its ruleset at session start when this flag exists (always-on).
-run touch "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.i-have-adhd-always"
+# tldr-mode turns itself on at session start when this flag holds a level (always-on, whole machine).
+# Written only when missing, so a level or "session" you already chose is kept.
+TLDR_FLAG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.tldr-always"
+if [ ! -f "$TLDR_FLAG" ]; then
+  if [ "${DRY_RUN:-0}" = 1 ]; then echo "+ write $TLDR_FLAG (tight)"; else printf 'tight\n' > "$TLDR_FLAG"; fi
+fi
 
 # watch@claude-video reads its Gemini key from ~/.config/watch/.env, never from the shell.
 if [ -n "${GEMINI_API_KEY:-}" ]; then
