@@ -68,7 +68,7 @@ Execute the full git autopush workflow:
     gh pr merge
     ```
 
-    If merge was successful and the branch used (beside main or master) was not currently available and especially created by the AI Agent then delete the branch. Howeverm if the merge was successful and the branch was already available and being constantly used by the user, then do not delete the branch. You can always ask the user what to do regarding the branch in case you are not sure what to do based on the instructions.
+    If merge was successful and the branch used (beside main or master) was not currently available and especially created by the AI Agent then delete the branch. However, if the merge was successful and the branch was already available and being constantly used by the user, then do not delete the branch. Always ask the user what to do regarding the branch using the instructions as recommendations, but also allowing the user to pick what they prefer to do along with an option in case they want to always delete the branch or always keep, but that is not default behavior by the way, only if the user prefers to do so.
 
 ## Handling Merge Conflicts
 
